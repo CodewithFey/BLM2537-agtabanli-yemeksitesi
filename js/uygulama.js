@@ -1,6 +1,3 @@
-// Tarif Defterim - JavaScript dosyası
-
-// localStorage'daki tarifleri dizi olarak getirir, hiç kayıt yoksa boş dizi döner
 function kayitliTarifleriGetir() {
     const kayit = localStorage.getItem("tarifler");
     if (kayit === null) {
@@ -9,14 +6,12 @@ function kayitliTarifleriGetir() {
     return JSON.parse(kayit);
 }
 
-// Verilen etiketle yeni bir eleman oluşturup içine yazıyı koyar
 function elemanOlustur(etiket, yazi) {
     const eleman = document.createElement(etiket);
     eleman.textContent = yazi;
     return eleman;
 }
 
-// Textarea'daki her satırı bir liste maddesi yapar (ul veya ol)
 function listeOlustur(etiket, metin) {
     const liste = document.createElement(etiket);
     const satirlar = metin.split("\n");
@@ -28,16 +23,13 @@ function listeOlustur(etiket, metin) {
     return liste;
 }
 
-
-// ---------- Tarif Ekle sayfası: formun kontrolü ve kaydı ----------
-
+// tarif ekleme
 const form = document.getElementById("tarifFormu");
 
 if (form) {
     const mesaj = document.getElementById("mesaj");
 
     form.addEventListener("submit", function (olay) {
-        // Sayfanın yenilenmesini engelle
         olay.preventDefault();
 
         const tarifAdi = document.getElementById("tarifAdi");
@@ -48,7 +40,6 @@ if (form) {
 
         let hataVar = false;
 
-        // Önceki denemeden kalan kırmızı işaretleri temizle
         tarifAdi.classList.remove("hata");
         sure.classList.remove("hata");
         kisi.classList.remove("hata");
@@ -88,7 +79,6 @@ if (form) {
             const zorluk = document.querySelector('input[name="zorluk"]:checked');
             const vejetaryen = document.getElementById("vejetaryen");
 
-            // Formdaki bilgilerle bir tarif nesnesi oluştur
             const tarif = {
                 ad: tarifAdi.value.trim(),
                 kategori: kategori.options[kategori.selectedIndex].text,
@@ -100,7 +90,6 @@ if (form) {
                 hazirlanis: hazirlanis.value.trim()
             };
 
-            // Eski tariflerin sonuna ekleyip tekrar kaydet
             const tarifler = kayitliTarifleriGetir();
             tarifler.push(tarif);
             localStorage.setItem("tarifler", JSON.stringify(tarifler));
@@ -114,9 +103,7 @@ if (form) {
     });
 }
 
-
-// ---------- Tarifler sayfası: kayıtlı tarifleri listeleme ----------
-
+// tarifleri listeleme
 const tarifListesi = document.getElementById("tarifListesi");
 
 if (tarifListesi) {
@@ -127,7 +114,6 @@ if (tarifListesi) {
         const tarif = tarifler[i];
         const bolumId = "eklenen" + i;
 
-        // Tabloya yeni satır ekle
         const satir = document.createElement("tr");
         const adHucresi = document.createElement("td");
         const baglanti = elemanOlustur("a", tarif.ad);
@@ -139,7 +125,6 @@ if (tarifListesi) {
         satir.appendChild(elemanOlustur("td", tarif.kisi));
         tarifListesi.appendChild(satir);
 
-        // Tablonun altına tarifin ayrıntılarını ekle
         let bilgi = "Zorluk: " + tarif.zorluk;
         if (tarif.vejetaryen) {
             bilgi = bilgi + ", vejetaryen tarif";
