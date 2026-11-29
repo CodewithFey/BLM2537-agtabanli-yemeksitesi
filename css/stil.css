@@ -5,7 +5,7 @@
 body {
     font-family: Arial, sans-serif;
     color: #333333;
-    background-color: #e4789c;
+    background-color: #faf1ea;
     margin: 0;
 }
 
@@ -14,7 +14,7 @@ header {
     align-items: center;
     gap: 16px;
     padding: 10px 20px;
-    background-color: #7d8fac;
+    background-color: #700731;
 }
 
 header h1 {
@@ -54,15 +54,35 @@ main {
     margin: 20px auto;
     padding: 20px;
     background-color: white;
+    border: 1px solid #f2c4d2;
     border-radius: 10px;
 }
 
 h2 {
     color: #700731;
+    border-bottom: 2px solid #f2c4d2;
+    padding-bottom: 4px;
 }
 
 h3 {
-    color: #3b6fc4;
+    color: #c25b80;
+}
+
+a {
+    color: #700731;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    border-radius: 8px;
+}
+
+main ul, main ol {
+    line-height: 1.6;
 }
 
 table {
@@ -83,7 +103,7 @@ th, td {
 }
 
 th {
-    background-color: #7d8fac;
+    background-color: #c25b80;
     color: white;
 }
 
@@ -104,7 +124,7 @@ button {
     padding: 10px 24px;
     border: none;
     border-radius: 6px;
-    background-color: #700731;
+    background-color: #c25b80;
     color: white;
     cursor: pointer;
 }
@@ -125,6 +145,13 @@ button {
 
 #mesaj.basarili {
     color: #2e7d32;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    color: #700731;
+    font-size: 0.9rem;
 }
 
 button.sil {
