@@ -123,6 +123,19 @@ if (tarifListesi) {
         satir.appendChild(elemanOlustur("td", tarif.kategori));
         satir.appendChild(elemanOlustur("td", tarif.sure + " dakika"));
         satir.appendChild(elemanOlustur("td", tarif.kisi));
+
+        const silHucresi = document.createElement("td");
+        const silDugmesi = elemanOlustur("button", "Sil");
+        silDugmesi.className = "sil";
+        silDugmesi.addEventListener("click", function () {
+            if (confirm(tarif.ad + " tarifini silmek istediğine emin misin?")) {
+                tarifler.splice(i, 1);
+                localStorage.setItem("tarifler", JSON.stringify(tarifler));
+                location.reload();
+            }
+        });
+        silHucresi.appendChild(silDugmesi);
+        satir.appendChild(silHucresi);
         tarifListesi.appendChild(satir);
 
         let bilgi = "Zorluk: " + tarif.zorluk;

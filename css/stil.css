@@ -127,6 +127,11 @@ button {
     color: #2e7d32;
 }
 
+button.sil {
+    padding: 4px 12px;
+    background-color: #b42318;
+}
+
 @media (max-width: 600px) {
     header {
         flex-direction: column;
@@ -143,5 +148,10 @@ button {
 
     main {
         margin: 10px;
+        padding: 12px;
+    }
+
+    th, td {
+        padding: 6px 4px;
     }
 }
