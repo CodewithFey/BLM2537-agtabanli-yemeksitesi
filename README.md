@@ -1,7 +1,10 @@
 # Tarif Defterim
 
 Evde kolayca yapılabilecek yemek tariflerini bir araya getiren bir web sitesi.
-drive https://drive.google.com/drive/folders/1Tlg0Vsl7HEF_vy76u4YKUF9wCRtr4_ei
+
+**Haftalık videolar:** [Google Drive](https://drive.google.com/drive/folders/1Tlg0Vsl7HEF_vy76u4YKUF9wCRtr4_ei)
+
+![Tarifler sayfası](img/ekran-tarifler.png)
 
 ## Sayfalar
 
@@ -9,6 +12,10 @@ drive https://drive.google.com/drive/folders/1Tlg0Vsl7HEF_vy76u4YKUF9wCRtr4_ei
 - **Tarifler:** tarif tablosu ve tariflerin ayrıntıları
 - **Tarif Ekle:** yeni tarif eklemek için form
 - **Hakkında:** sitenin amacı ve ileride eklenecekler
+
+## Tarif ekleme formu
+
+![Tarif Ekle sayfası](img/ekran-tarif-ekle.png)
 
 ## Kullanılanlar
 
