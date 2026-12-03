@@ -29,20 +29,20 @@ Klasörü VS Code ile açıp `index.html` dosyasını Live Server ile çalışt�
 
 ### Hafta 1
 
-İlk sayfa, menemen ve mercimek çorbası tarifleri.
+İlk sayfa hazırlandı. Menemen ve mercimek çorbası tariflerini fotoğraflarıyla ekledim, renkleri ayrı bir CSS dosyasında verdim.
 
 ### Hafta 2
 
-Site 4 sayfa oldu (ana sayfa, tarifler, tarif ekle, hakkında). Ortak menü, tarif tablosu ve tarif ekleme formu eklendi.
+Site 4 sayfa oldu: ana sayfa, tarifler, tarif ekle ve hakkında. Her sayfada aynı menü var. Tarifler sayfasına tarif tablosu, Tarif Ekle sayfasına form ekledim. Telefonda menü alt alta gelecek şekilde düzenlendi.
 
 ### Hafta 3
 
-Birkaç yemek tarifi eklendi. Forma zorluk ve vejetaryen seçimi geldi, form artık JavaScript ile kontrol ediliyor.
+Birkaç yemek tarifi eklendi: krep, domatesli makarna ve mermer kek. Forma zorluk seçimi ve vejetaryen kutusu geldi. Form artık JavaScript ile kontrol ediliyor, boş ya da hatalı alanlar kırmızı oluyor ve uyarı çıkıyor.
 
 ### Hafta 4
 
-Formdan eklenen tarifler localStorage ile kaydediliyor ve Tarifler sayfasındaki tabloda listeleniyor.
+Formdan eklenen tarifler localStorage ile tarayıcıda saklanıyor. Kaydedilen tarifler Tarifler sayfasındaki tabloda ve altında ayrıntılarıyla listeleniyor, sayfa yenilense de kaybolmuyor.
 
 ### Hafta 5
 
-Eklenen tarifler Sil düğmesiyle silinebiliyor, silmeden önce onay soruluyor. Damla çikolatalı kurabiye tarifi eklendi.
+Eklenen tariflerin yanına Sil düğmesi geldi, silmeden önce onay soruluyor. Damla çikolatalı kurabiye tarifi fotoğrafıyla eklendi. Sitenin renklerini değiştirdim ve Hakkında sayfasına footer ekledim.
