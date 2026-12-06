@@ -154,6 +154,37 @@ footer {
     font-size: 0.9rem;
 }
 
+.kartlar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.kart {
+    padding: 10px;
+    border: 1px solid #f2c4d2;
+    border-radius: 10px;
+}
+
+.kart img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.kart h3 {
+    margin: 8px 0 4px;
+}
+
+.kart p {
+    margin: 0 0 8px;
+}
+
+button.duzenle {
+    padding: 4px 12px;
+    margin-right: 4px;
+}
+
 button.sil {
     padding: 4px 12px;
     background-color: #b42318;
@@ -180,5 +211,9 @@ button.sil {
 
     th, td {
         padding: 6px 4px;
+    }
+
+    .kartlar {
+        grid-template-columns: 1fr;
     }
 }

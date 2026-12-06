@@ -46,3 +46,7 @@ Formdan eklenen tarifler localStorage ile tarayıcıda saklanıyor. Kaydedilen t
 ### Hafta 5
 
 Eklenen tariflerin yanına Sil düğmesi geldi, silmeden önce onay soruluyor. Damla çikolatalı kurabiye tarifi fotoğrafıyla eklendi. Sitenin renklerini değiştirdim ve Hakkında sayfasına footer ekledim.
+
+### Hafta 6
+
+Eklenen tarifler artık düzenlenebiliyor. Düzenle düğmesine basınca tarif forma geliyor, değişiklikler kaydedilince Tarifler sayfasına dönülüyor. Ana sayfaya Grid ile tarif kartları ekledim, telefonda kartlar alt alta diziliyor.

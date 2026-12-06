@@ -21,7 +21,7 @@
     </header>
 
     <main>
-        <h2>Tarif Ekle</h2>
+        <h2 id="sayfaBasligi">Tarif Ekle</h2>
         <p>Eklemek istediğin tarifin bilgilerini aşağıya yaz. Kaydettiğin tarifler Tarifler sayfasında görünür.</p>
 
         <form id="tarifFormu" novalidate>
@@ -67,7 +67,7 @@
                 <label for="hazirlanis">Hazırlanışı</label><br>
                 <textarea id="hazirlanis" name="hazirlanis" rows="5" placeholder="Her satıra bir adım yaz" required></textarea>
             </p>
-            <button type="submit">Tarifi Kaydet</button>
+            <button type="submit" id="kaydetDugmesi">Tarifi Kaydet</button>
             <p id="mesaj" class="gizli"></p>
         </form>
     </main>

@@ -28,6 +28,29 @@ const form = document.getElementById("tarifFormu");
 
 if (form) {
     const mesaj = document.getElementById("mesaj");
+    const duzenlenecek = localStorage.getItem("duzenlenecek");
+    localStorage.removeItem("duzenlenecek");
+
+    if (duzenlenecek !== null) {
+        const tarif = kayitliTarifleriGetir()[Number(duzenlenecek)];
+        const kategori = document.getElementById("kategori");
+
+        document.getElementById("sayfaBasligi").textContent = "Tarifi Düzenle";
+        document.getElementById("tarifAdi").value = tarif.ad;
+        document.getElementById("sure").value = tarif.sure;
+        document.getElementById("kisi").value = tarif.kisi;
+        document.getElementById(tarif.zorluk.toLowerCase()).checked = true;
+        document.getElementById("vejetaryen").checked = tarif.vejetaryen;
+        document.getElementById("malzemeler").value = tarif.malzemeler;
+        document.getElementById("hazirlanis").value = tarif.hazirlanis;
+        document.getElementById("kaydetDugmesi").textContent = "Değişiklikleri Kaydet";
+
+        for (let i = 0; i < kategori.options.length; i++) {
+            if (kategori.options[i].text === tarif.kategori) {
+                kategori.selectedIndex = i;
+            }
+        }
+    }
 
     form.addEventListener("submit", function (olay) {
         olay.preventDefault();
@@ -91,12 +114,19 @@ if (form) {
             };
 
             const tarifler = kayitliTarifleriGetir();
-            tarifler.push(tarif);
-            localStorage.setItem("tarifler", JSON.stringify(tarifler));
 
-            form.reset();
-            mesaj.textContent = tarif.ad + " kaydedildi. Tarifler sayfasında görebilirsin.";
-            mesaj.classList.add("basarili");
+            if (duzenlenecek !== null) {
+                tarifler[Number(duzenlenecek)] = tarif;
+                localStorage.setItem("tarifler", JSON.stringify(tarifler));
+                location.href = "tarifler.html";
+            } else {
+                tarifler.push(tarif);
+                localStorage.setItem("tarifler", JSON.stringify(tarifler));
+
+                form.reset();
+                mesaj.textContent = tarif.ad + " kaydedildi. Tarifler sayfasında görebilirsin.";
+                mesaj.classList.add("basarili");
+            }
         }
 
         mesaj.classList.remove("gizli");
@@ -124,7 +154,16 @@ if (tarifListesi) {
         satir.appendChild(elemanOlustur("td", tarif.sure + " dakika"));
         satir.appendChild(elemanOlustur("td", tarif.kisi));
 
-        const silHucresi = document.createElement("td");
+        const islemHucresi = document.createElement("td");
+
+        const duzenleDugmesi = elemanOlustur("button", "Düzenle");
+        duzenleDugmesi.className = "duzenle";
+        duzenleDugmesi.addEventListener("click", function () {
+            localStorage.setItem("duzenlenecek", i);
+            location.href = "tarif-ekle.html";
+        });
+        islemHucresi.appendChild(duzenleDugmesi);
+
         const silDugmesi = elemanOlustur("button", "Sil");
         silDugmesi.className = "sil";
         silDugmesi.addEventListener("click", function () {
@@ -134,8 +173,8 @@ if (tarifListesi) {
                 location.reload();
             }
         });
-        silHucresi.appendChild(silDugmesi);
-        satir.appendChild(silHucresi);
+        islemHucresi.appendChild(silDugmesi);
+        satir.appendChild(islemHucresi);
         tarifListesi.appendChild(satir);
 
         let bilgi = "Zorluk: " + tarif.zorluk;
