@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ne Pişirsem? - Tarif Defterim</title>
+    <link rel="stylesheet" href="css/stil.css">
+    <script src="js/uygulama.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Tarif Defterim</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="tarifler.html">Tarifler</a></li>
+                <li><a href="tarif-ekle.html">Tarif Ekle</a></li>
+                <li><a href="ne-pisirsem.html" class="aktif">Ne Pişirsem?</a></li>
+                <li><a href="hakkinda.html">Hakkında</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Ne Pişirsem?</h2>
+        <p>Elindeki malzemeleri aralarına virgül koyarak yaz. Bu malzemelerle yapabileceğin tarifleri aşağıda göstereceğim.</p>
+
+        <form id="araFormu" novalidate>
+            <p>
+                <label for="elimdekiler">Elimdeki malzemeler</label><br>
+                <input type="text" id="elimdekiler" name="elimdekiler" placeholder="Örn. yumurta, domates, un">
+            </p>
+            <button type="submit">Tarif Bul</button>
+        </form>
+
+        <p id="sonucMesaji"></p>
+        <ul id="sonuclar"></ul>
+    </main>
+</body>
+</html>

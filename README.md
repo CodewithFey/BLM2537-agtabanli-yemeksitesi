@@ -11,6 +11,7 @@ Evde kolayca yapılabilecek yemek tariflerini bir araya getiren bir web sitesi.
 - **Ana Sayfa:** sitenin tanıtımı
 - **Tarifler:** tarif tablosu ve tariflerin ayrıntıları
 - **Tarif Ekle:** yeni tarif eklemek için form
+- **Ne Pişirsem?:** elindeki malzemelere göre tarif önerisi
 - **Hakkında:** sitenin amacı ve ileride eklenecekler
 
 ## Tarif ekleme formu
@@ -50,3 +51,7 @@ Eklenen tariflerin yanına Sil düğmesi geldi, silmeden önce onay soruluyor. D
 ### Hafta 6
 
 Eklenen tarifler artık düzenlenebiliyor. Düzenle düğmesine basınca tarif forma geliyor, değişiklikler kaydedilince Tarifler sayfasına dönülüyor. Ana sayfaya Grid ile tarif kartları ekledim, telefonda kartlar alt alta diziliyor.
+
+### Hafta 7
+
+Ne Pişirsem? sayfası eklendi. Elindeki malzemeleri virgülle yazınca o malzemelerin geçtiği tarifler listeleniyor, her tarifte kaç malzemenin tuttuğu da yazıyor. Formdan eklenen tarifler de aramaya dahil.

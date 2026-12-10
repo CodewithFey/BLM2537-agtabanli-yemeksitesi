@@ -193,3 +193,75 @@ if (tarifListesi) {
         eklenenTarifler.appendChild(bolum);
     }
 }
+
+// ne pişirsem
+const araFormu = document.getElementById("araFormu");
+
+if (araFormu) {
+    const hazirTarifler = [
+        { ad: "Menemen", sayfa: "tarifler.html#menemen", malzemeler: "yumurta, domates, yeşil biber, sıvı yağ, tuz" },
+        { ad: "Krep", sayfa: "tarifler.html#krep", malzemeler: "yumurta, süt, un, sıvı yağ, tuz" },
+        { ad: "Mercimek Çorbası", sayfa: "tarifler.html#mercimek", malzemeler: "kırmızı mercimek, soğan, havuç, su, tuz" },
+        { ad: "Domatesli Makarna", sayfa: "tarifler.html#makarna", malzemeler: "makarna, domates, domates salçası, sıvı yağ, tuz, karabiber" },
+        { ad: "Mermer Kek", sayfa: "tarifler.html#kek", malzemeler: "yumurta, şeker, süt, sıvı yağ, un, kabartma tozu, kakao" },
+        { ad: "Damla Çikolatalı Kurabiye", sayfa: "tarifler.html#kurabiye", malzemeler: "tereyağı, toz şeker, yumurta, un, kabartma tozu, vanilya, damla çikolata" }
+    ];
+
+    araFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+
+        const elimdekiler = document.getElementById("elimdekiler");
+        const sonucMesaji = document.getElementById("sonucMesaji");
+        const sonuclar = document.getElementById("sonuclar");
+
+        sonuclar.textContent = "";
+        elimdekiler.classList.remove("hata");
+
+        if (elimdekiler.value.trim() === "") {
+            elimdekiler.classList.add("hata");
+            sonucMesaji.textContent = "Önce elindeki malzemeleri yaz.";
+        } else {
+            const arananlar = elimdekiler.value.toLocaleLowerCase("tr").split(",");
+
+            const tumTarifler = hazirTarifler.slice();
+            const kayitliTarifler = kayitliTarifleriGetir();
+            for (let i = 0; i < kayitliTarifler.length; i++) {
+                tumTarifler.push({
+                    ad: kayitliTarifler[i].ad,
+                    sayfa: "tarifler.html#eklenen" + i,
+                    malzemeler: kayitliTarifler[i].malzemeler
+                });
+            }
+
+            let bulunan = 0;
+
+            for (let i = 0; i < tumTarifler.length; i++) {
+                const malzemeler = tumTarifler[i].malzemeler.toLocaleLowerCase("tr");
+                let eslesen = 0;
+
+                for (let j = 0; j < arananlar.length; j++) {
+                    const malzeme = arananlar[j].trim();
+                    if (malzeme !== "" && malzemeler.includes(malzeme)) {
+                        eslesen++;
+                    }
+                }
+
+                if (eslesen > 0) {
+                    const madde = document.createElement("li");
+                    const baglanti = elemanOlustur("a", tumTarifler[i].ad);
+                    baglanti.href = tumTarifler[i].sayfa;
+                    madde.appendChild(baglanti);
+                    madde.appendChild(elemanOlustur("span", " - " + eslesen + " malzemen bu tarifte var"));
+                    sonuclar.appendChild(madde);
+                    bulunan++;
+                }
+            }
+
+            if (bulunan === 0) {
+                sonucMesaji.textContent = "Bu malzemelerle yapılabilecek bir tarif bulamadım.";
+            } else {
+                sonucMesaji.textContent = "Bu malzemelerle yapabileceğin " + bulunan + " tarif var:";
+            }
+        }
+    });
+}
