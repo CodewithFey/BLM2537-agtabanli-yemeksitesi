@@ -192,6 +192,38 @@ if (tarifListesi) {
         bolum.appendChild(listeOlustur("ol", tarif.hazirlanis));
         eklenenTarifler.appendChild(bolum);
     }
+
+    const kategoriSecimi = document.getElementById("kategoriSecimi");
+    const tarifArama = document.getElementById("tarifArama");
+    const filtreMesaji = document.getElementById("filtreMesaji");
+
+    function tarifleriSuz() {
+        const secilen = kategoriSecimi.value;
+        const aranan = tarifArama.value.trim().toLocaleLowerCase("tr");
+        const satirlar = tarifListesi.querySelectorAll("tr");
+        let gorunen = 0;
+
+        for (let i = 0; i < satirlar.length; i++) {
+            const ad = satirlar[i].cells[0].textContent.toLocaleLowerCase("tr");
+            const kategori = satirlar[i].cells[1].textContent;
+
+            if ((secilen === "Tümü" || kategori === secilen) && ad.includes(aranan)) {
+                satirlar[i].classList.remove("gizli");
+                gorunen++;
+            } else {
+                satirlar[i].classList.add("gizli");
+            }
+        }
+
+        if (gorunen === 0) {
+            filtreMesaji.classList.remove("gizli");
+        } else {
+            filtreMesaji.classList.add("gizli");
+        }
+    }
+
+    kategoriSecimi.addEventListener("change", tarifleriSuz);
+    tarifArama.addEventListener("input", tarifleriSuz);
 }
 
 // ne pişirsem

@@ -1,3 +1,11 @@
+:root {
+    --bordo: #700731;
+    --pembe: #c25b80;
+    --acik-pembe: #f2c4d2;
+    --zemin: #faf1ea;
+    --kirmizi: #b42318;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -5,7 +13,7 @@
 body {
     font-family: Arial, sans-serif;
     color: #333333;
-    background-color: #faf1ea;
+    background-color: var(--zemin);
     margin: 0;
 }
 
@@ -14,7 +22,7 @@ header {
     align-items: center;
     gap: 16px;
     padding: 10px 20px;
-    background-color: #700731;
+    background-color: var(--bordo);
 }
 
 header h1 {
@@ -46,7 +54,7 @@ nav a {
 nav a:hover,
 nav a.aktif {
     background-color: white;
-    color: #700731;
+    color: var(--bordo);
 }
 
 main {
@@ -54,22 +62,22 @@ main {
     margin: 20px auto;
     padding: 20px;
     background-color: white;
-    border: 1px solid #f2c4d2;
+    border: 1px solid var(--acik-pembe);
     border-radius: 10px;
 }
 
 h2 {
-    color: #700731;
-    border-bottom: 2px solid #f2c4d2;
+    color: var(--bordo);
+    border-bottom: 2px solid var(--acik-pembe);
     padding-bottom: 4px;
 }
 
 h3 {
-    color: #c25b80;
+    color: var(--pembe);
 }
 
 a {
-    color: #700731;
+    color: var(--bordo);
     text-decoration: none;
 }
 
@@ -103,8 +111,12 @@ th, td {
 }
 
 th {
-    background-color: #c25b80;
+    background-color: var(--pembe);
     color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fdf3f6;
 }
 
 input, select, textarea {
@@ -124,7 +136,7 @@ button {
     padding: 10px 24px;
     border: none;
     border-radius: 6px;
-    background-color: #c25b80;
+    background-color: var(--pembe);
     color: white;
     cursor: pointer;
 }
@@ -134,13 +146,13 @@ button {
 }
 
 .hata {
-    border-color: #b42318;
+    border-color: var(--kirmizi);
     background-color: #fdecec;
 }
 
 #mesaj {
     font-weight: bold;
-    color: #b42318;
+    color: var(--kirmizi);
 }
 
 #mesaj.basarili {
@@ -150,7 +162,7 @@ button {
 footer {
     text-align: center;
     padding: 10px;
-    color: #700731;
+    color: var(--bordo);
     font-size: 0.9rem;
 }
 
@@ -162,7 +174,7 @@ footer {
 
 .kart {
     padding: 10px;
-    border: 1px solid #f2c4d2;
+    border: 1px solid var(--acik-pembe);
     border-radius: 10px;
 }
 
@@ -185,9 +197,23 @@ button.duzenle {
     margin-right: 4px;
 }
 
+.filtre {
+    display: flex;
+    gap: 16px;
+}
+
+.filtre p {
+    margin-top: 0;
+}
+
+#filtreMesaji {
+    font-weight: bold;
+    color: var(--kirmizi);
+}
+
 button.sil {
     padding: 4px 12px;
-    background-color: #b42318;
+    background-color: var(--kirmizi);
 }
 
 @media (max-width: 600px) {
@@ -215,5 +241,10 @@ button.sil {
 
     .kartlar {
         grid-template-columns: 1fr;
+    }
+
+    .filtre {
+        flex-direction: column;
+        gap: 0;
     }
 }

@@ -23,6 +23,24 @@
 
     <main>
         <h2>Tarifler</h2>
+        <div class="filtre">
+            <p>
+                <label for="kategoriSecimi">Kategori</label><br>
+                <select id="kategoriSecimi">
+                    <option>Tümü</option>
+                    <option>Kahvaltı</option>
+                    <option>Çorba</option>
+                    <option>Ana yemek</option>
+                    <option>Tatlı</option>
+                </select>
+            </p>
+            <p>
+                <label for="tarifArama">Tarif ara</label><br>
+                <input type="text" id="tarifArama" placeholder="Tarif adı yaz">
+            </p>
+        </div>
+        <p id="filtreMesaji" class="gizli">Aradığın tarif bulunamadı.</p>
+
         <table>
             <caption>Tarif listesi</caption>
             <thead>
